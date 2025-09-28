@@ -1,0 +1,165 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ensta-style} [2025/09/10, layout du PFE de l'ENSTA.]
+
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor} % for colored text
+
+% ---------- Default values ----------
+
+% Capture before \maketitle clears \title and \author
+
+\newcommand*\authorforced{}
+\newcommand*\titleforced{}
+
+\makeatletter
+\AtBeginDocument{%
+  \begingroup
+    \let\thanks\@gobble        % drop footnotes in footer
+    \def\and{, }               % "Alice, Bob" instead of title-style layout
+    % freeze a safe copy
+    \protected@xdef\authorforced{\@author}
+    \protected@xdef\titleforced{\@title}
+  \endgroup
+}
+\makeatother
+
+\newcommand{\nomlieu}{Nom de l'organisme d'accueil}
+\newcommand{\adresselieu}{Adresse de l'organisme d'accueil}
+\newcommand{\niveauconfidentiel}{(Préciser le type de confidentialité et la date éventuelle de fin de confidentialité)}
+\newcommand{\confidentielfooter}{Rapport confidentiel ou non confidentiel et/ou non publiable sur internet}
+\newcommand{\specialite}{}
+\newcommand{\subtitle}{Complément de titre}
+\newcommand{\promo}{}
+\newcommand{\datedebut}{\_\_/\_\_/\_\_}
+\newcommand{\datefin}{\_\_/\_\_/\_\_}
+\newcommand{\superviseur}{}
+\newcommand{\profreferent}{}
+
+\newlength{\hauteurlogopage}
+\setlength{\hauteurlogopage}{5cm}
+
+% --------- Page de garde -----------
+\newcommand{\maybeimage}[2]{%
+  \IfFileExists{#1}{%
+    \includegraphics[height=#2]{#1}%
+  }{%
+    
+    % \rule{0pt}{#2}%  % invisible strut, keeps the height
+  }%
+}
+
+\RequirePackage{tikz}
+
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    % then in the document
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north west] at ([xshift=2cm,yshift=-1.5cm]current page.north west)
+        {\includegraphics[height=\hauteurlogopage]{logo_ensta_new.png}};
+      \node[anchor=north east] at ([xshift=-2cm,yshift=-1.5cm]current page.north east)
+        {\includegraphics[height=\hauteurlogopage]{logo_orga_accueil.png}};
+    \end{tikzpicture}
+    
+    \centering
+    \vspace{\hauteurlogopage}
+    {\Huge\bfseries Projet de fin d'études (PFE)\par}
+    \vspace{1cm}
+    {\Large\bfseries Spécialité : \specialite\par}
+    {\Large\bfseries Année scolaire : \the\numexpr\year-1\relax/\the\year\par}
+    \vspace{1cm}
+    {\Huge\bfseries \titleforced\par}
+    {\Large\bfseries \subtitle\par}
+
+    \vfill
+
+    \maybeimage{illustration.png}{4cm}
+    
+    \vfill
+    
+    \fcolorbox{red}{white}{
+        \parbox{0.8\linewidth}{\bfseries\color{red}
+        \centering
+            {\Large Mention de confidentialité} \\
+            \niveauconfidentiel
+        }
+    }
+    
+    \vspace{0.5cm}
+
+    % \noindent
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cc}
+        \bfseries\Large Auteur : & \bfseries\Large Promotion : \\
+        \Large \authorforced & \Large\promo \\
+        \bfseries Enseignant référent ENSTA Paris & \bfseries Tuteur organisme d’accueil \\
+        \profreferent & \superviseur
+    \end{tabular*}\par
+    \vspace{0.5cm}
+    {\bfseries Stage effectué du \datedebut  au \datefin\par}
+
+    \vspace{0.5cm}
+    {\bfseries \nomlieu\par}
+    {\bfseries \adresselieu}
+
+    \thispagestyle{empty}% no footer here 
+    
+  \end{titlepage}
+}
+
+% ---------- User commands ----------
+\newcommand{\setnomlieu}[1]{\renewcommand{\nomlieu}{#1}}
+\newcommand{\setadresselieu}[1]{\renewcommand{\adresselieu}{#1}}
+\newcommand{\setniveauconfidentiel}[1]{\renewcommand{\niveauconfidentiel}{#1}}
+\newcommand{\setconfidentielfooter}[1]{\renewcommand{\confidentielfooter}{#1}}
+\newcommand{\setspecialite}[1]{\renewcommand{\specialite}{#1}}
+\newcommand{\setsubtitle}[1]{\renewcommand{\subtitle}{#1}}
+\newcommand{\setpromo}[1]{\renewcommand{\setpromo}{#1}}
+\newcommand{\setdatedebut}[1]{\renewcommand{\datedebut}{#1}}
+\newcommand{\setdatefin}[1]{\renewcommand{\datefin}{#1}}
+\newcommand{\setsuperviseur}[1]{\renewcommand{\superviseur}{#1}}
+\newcommand{\setprofreferent}[1]{\renewcommand{\profreferent}{#1}}
+
+\pagestyle{fancy}
+\fancyhf{} % Clear defaults
+
+% Define footer:
+
+\newcommand{\footer}{
+    \makeatletter
+    \fancyfoot[C]{%
+      \begin{tabular}{c}
+        {\color{gray} \authorforced \,/ \nomlieu} \\
+        {\color{red} \confidentielfooter} \\
+        \thepage
+      \end{tabular}
+    }
+    \makeatother
+    \fancyfootoffset[LE,LO,RE,RO]{0pt}
+}
+
+\makeatletter
+\newcommand{\header}{
+    \if@twoside
+      \fancyhead[CE]{\leftmark}    % even pages  
+      \fancyhead[CO]{\titleforced}  % odd pages
+    \else
+      \fancyhead[C]{\titleforced}   % single-sided
+    \fi
+    \fancyheadoffset[LE,RO]{0pt} % remove offsets
+}
+\makeatother
+
+\header
+\footer
+
+% Ensure "plain" pages (like after \chapter in report/book) also use it
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \header
+    \footer
+}
+
+
+% Remove footer on title page
+% \AtBeginDocument{%
+%   \thispagestyle{empty}%
+% }

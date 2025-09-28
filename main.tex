@@ -1,0 +1,59 @@
+\documentclass[twoside]{report}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+\usepackage{ensta-style}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% VALEURS A REMPLACER
+% pour replacer l'illustration, remplacer "illustration.png" par autre chose, possibilité de ne rien mettre (ça laisse vide à la place)
+\setnomlieu{Nom de l'organisme d'accueil}
+\setadresselieu{Adresse de l'organisme d'accueil}
+\setniveauconfidentiel{(Préciser le type de confidentialité et la date éventuelle de fin de confidentialité)}
+\setconfidentielfooter{Rapport confidentiel ou non confidentiel et/ou non publiable sur internet}
+\setspecialite{(spécialité)}
+\setsubtitle{Complément de titre}
+\setpromo{(promo)}
+\setdatedebut{\_\_/\_\_/\_\_}
+\setdatefin{\_\_/\_\_/\_\_}
+\setsuperviseur{(nom prénom tuteur de stage)}
+\setprofreferent{(nom prénom prof référent)}
+
+
+\title{Titre du document}
+\author{NOM Prénom}
+
+\begin{document}
+\maketitle
+
+\newpage
+
+\chapter*{Note de confidentialité}
+
+\newpage
+
+\chapter*{Remerciements}
+
+\newpage
+
+\tableofcontents
+
+\chapter{Introduction}
+
+texte
+\section{section}
+\subsection{subsection}
+
+\bibliographystyle{alpha}
+\bibliography{sample}
+
+\end{document}
